@@ -10,7 +10,6 @@ const requiredEnv = [
   "TIDB_PORT",
   "TIDB_PRACTICE_USER",
   "TIDB_PRACTICE_PASSWORD",
-  "TIDB_CA_PATH",
 ];
 
 for (const key of requiredEnv) {
@@ -25,13 +24,16 @@ if (!Number.isInteger(port) || port <= 0 || port > 65535) {
   throw new Error("TIDB_PORT must be a valid port number.");
 }
 
-const caPath = process.env.TIDB_CA_PATH;
+// Support both local certificate files and Vercel environment variables.
+let caCert;
 
-if (!fs.existsSync(caPath)) {
-  throw new Error("TiDB CA certificate file was not found.");
+if (process.env.TIDB_CA_CERT_BASE64) {
+  caCert = Buffer.from(process.env.TIDB_CA_CERT_BASE64, "base64");
+} else if (process.env.TIDB_CA_PATH && fs.existsSync(process.env.TIDB_CA_PATH)) {
+  caCert = fs.readFileSync(process.env.TIDB_CA_PATH);
+} else {
+  throw new Error("TiDB CA certificate is missing.");
 }
-
-const caCert = fs.readFileSync(caPath);
 
 const practicePool = mysql.createPool({
   host: process.env.TIDB_HOST,
