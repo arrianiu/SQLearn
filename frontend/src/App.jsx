@@ -4,14 +4,18 @@ import Editor from "@monaco-editor/react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-const API_URL = "http://localhost:5000/api/query";
-const TUTOR_API_URL = "http://localhost:5000/api/tutor/chat";
-const LESSONS_API_URL = "http://localhost:5000/api/lessons";
-const AUTH_API_URL = "http://localhost:5000/api/auth";
-const PROGRESS_API_URL = "http://localhost:5000/api/progress";
-const EXERCISES_API_URL = "http://localhost:5000/api/exercises";
-const QUIZZES_API_URL = "http://localhost:5000/api/quizzes";
-const DASHBOARD_API_URL = "http://localhost:5000/api/dashboard";
+
+const API_BASE_URL = "https://sqlearn-backend.vercel.app";
+
+const API_URL = `${API_BASE_URL}/api/query`;
+const TUTOR_API_URL = `${API_BASE_URL}/api/tutor/chat`;
+const LESSONS_API_URL = `${API_BASE_URL}/api/lessons`;
+const AUTH_API_URL = `${API_BASE_URL}/api/auth`;
+const PROGRESS_API_URL = `${API_BASE_URL}/api/progress`;
+const EXERCISES_API_URL = `${API_BASE_URL}/api/exercises`;
+const QUIZZES_API_URL = `${API_BASE_URL}/api/quizzes`;
+const DASHBOARD_API_URL = `${API_BASE_URL}/api/dashboard`;
+
 
 const initialQuery = `SELECT name, age
 FROM students
